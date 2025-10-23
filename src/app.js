@@ -1,21 +1,25 @@
-const express = require('express')
-const app = express()
-const port = 3000
+const express = require("express");
+const app = express();
+const port = 3000;
 
-app.use('/tree', (req, res) => {
-  res.send('Hello Worldgjhg!')
-})
-app.use('/', (req, res) => {
-  res.send('Hello World!')
-})
+app.get("/tree", (req, res) => {
+  res.send("tree data for get request");
+});
+
+app.post("/tree", (req, res) => {
+  res.send("tree data for post request");
+});
+app.patch("/tree", (req, res) => {
+  res.send("tree data for patch request");
+});
+
+app.delete("/tree", (req, res) => {
+  res.send("tree data for delete request");
+});
+app.use("/", (req, res) => {
+  res.send("default data ");
+});
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
-// async function demo()
-// {
-// const response= await fetch("https://fakestoreapi.com/products");
-// const data=await response.json();
-// console.log(data)
-// }
-// demo()
+  console.log(`Example app listening on port ${port}`);
+});
