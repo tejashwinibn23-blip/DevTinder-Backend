@@ -1,23 +1,21 @@
 const express = require("express");
 const app = express();
 const port = 3000;
+const {adminAuth}=require("./auth");
 
-app.get("/tree", (req, res) => {
-  res.send("tree data for get request");
-});
+app.get("/admin",adminAuth);
 
-app.post("/tree", (req, res) => {
-  res.send("tree data for post request");
-});
-app.patch("/tree", (req, res) => {
-  res.send("tree data for patch request");
+app.get("/admin/getAllData",adminAuth, (req,res,next) => {
+res.send("sent all data ")
 });
 
-app.delete("/tree", (req, res) => {
-  res.send("tree data for delete request");
-});
-app.use("/", (req, res) => {
+
+app.use("/default", (req, res) => {
   res.send("default data ");
+});
+
+app.use((req, res, next) => {
+    res.status(404).send({ error: "Route not found" });
 });
 
 app.listen(port, () => {
