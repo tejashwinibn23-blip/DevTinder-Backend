@@ -1,23 +1,31 @@
 const express = require("express");
+const { connectDB } = require("./config/database");
 const app = express();
 const port = 3000;
-const {adminAuth}=require("./auth");
+const {User} = require("../models/users");
 
-app.get("/admin",adminAuth);
-
-app.get("/admin/getAllData",adminAuth, (req,res,next) => {
-res.send("sent all data ")
+app.post("/user", async (req, res) => {
+  try {
+    const userObj = new User({
+      firstName: "tejahswini",
+      lastName: "bn",
+      Email: "mail2tejubn06@gmail.com",
+      Phone: "9008305774",
+    });
+    await userObj.save();
+    res.send("user data stored successfully");
+  } catch (err) {
+    console.log(err);
+  }
+});
+app.get("/user", async (req, res) => {
+  const users = await User.find({});
+  res.status(200).json(users);
 });
 
-
-app.use("/default", (req, res) => {
-  res.send("default data ");
-});
-
-app.use((req, res, next) => {
-    res.status(404).send({ error: "Route not found" });
-});
-
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+connectDB().then(() => {
+  console.log("connection established successfully");
+  app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`);
+  });
 });
